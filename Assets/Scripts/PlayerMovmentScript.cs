@@ -19,11 +19,11 @@ public class Player_Movment_script : MonoBehaviour
 
     void SingleClick()
     {
-        
+        Debug.Log("Single click");
     }
 
     void DoubleClick()
     {
-        
+        Debug.Log("Double click");
     }
 }

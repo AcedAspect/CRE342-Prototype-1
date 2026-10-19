@@ -210,7 +210,7 @@ Camera:
     height: 1
   near clip plane: 0.3
   far clip plane: 1000
-  field of view: 60
+  field of view: 90
   orthographic: 0
   orthographic size: 5
   m_Depth: -1
@@ -701,6 +701,7 @@ GameObject:
   - component: {fileID: 1417877055}
   - component: {fileID: 1417877054}
   - component: {fileID: 1417877058}
+  - component: {fileID: 1417877059}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -816,6 +817,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a10bb9b9b3a73e546865d08f1cbd3eec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1417877059
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1417877053}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4a6fecaf8eef9bc4dbb7e82c1fdc6b8e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  timeLimit: 0.25
+  button: 0
+  onSingleClick:
+    m_PersistentCalls:
+      m_Calls: []
+  onDoubleClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

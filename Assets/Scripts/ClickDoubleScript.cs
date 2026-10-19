@@ -7,7 +7,6 @@ public class ClickDoubleScript : MonoBehaviour
 {
     //Taken from https://gamedev.stackexchange.com/questions/116455/how-to-properly-differentiate-single-clicks-and-double-click-in-unity3d-using-c
     public float timeLimit = 0.25f;
-    public PointerEventData.InputButton button;
 
     [System.Serializable]
     public class OnSingleClick : UnityEvent {};
@@ -25,18 +24,20 @@ public class ClickDoubleScript : MonoBehaviour
         clickCount = 0;
     }
 
-    public void onClick (BaseEventData data) {
-
-        PointerEventData pointerData = data as PointerEventData;
-
-        if (this.button != pointerData.button) {
-            return;
+    void Update()
+    {
+        if (Input.anyKey)
+        {
+            onClick();
         }
+    }
+
+    public void onClick () {
 
         this.clickCount++;
 
         if (this.clickCount == 1) {
-            firstClickTime = pointerData.clickTime;
+            firstClickTime = Time.captureDeltaTime;
             currentTime = firstClickTime;
             StartCoroutine (ClickRoutine ());
         }
