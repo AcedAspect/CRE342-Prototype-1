@@ -15,9 +15,13 @@ public class UiScript : MonoBehaviour
     public float steam;
     float roundedSteam;
     public TextMeshProUGUI SteamValue;
+    public float speed;
+    float roundedSpeed;
+    public TextMeshProUGUI speedValue;
+
 
     int click = 0;
-    //public bool track1;
+    public bool track1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -25,6 +29,7 @@ public class UiScript : MonoBehaviour
         steam = 10;
         coal = 50;
         waterLevel = 50;
+        speed = 1;
     }
 
     void Update()
@@ -43,7 +48,7 @@ public class UiScript : MonoBehaviour
             miniGame +=1;
         }
 
-        click = 0;
+        
         if (Input.anyKeyDown)
         {
             if (miniGame == 1)
@@ -55,7 +60,7 @@ public class UiScript : MonoBehaviour
                 coal += 5f ;
                 waterLevel -= 1f ;
                 // add coal minigame
-            }/*else if (miniGame == 3)
+            }else if (miniGame == 3)
             {
                 if(track1)
                 {
@@ -65,7 +70,7 @@ public class UiScript : MonoBehaviour
                     track1 = true;
                 }
                 //correct track game
-            }*/else if (miniGame >= 3)
+            }else if (miniGame >= 3)
             {
                 miniGame = 1;
             }else 
@@ -90,12 +95,14 @@ public class UiScript : MonoBehaviour
             waterLevel -= 4f * Time.deltaTime;
             coal -= 2f * Time.deltaTime;
             steam += 1f;
-        }else {steam -= 1f * Time.deltaTime;}
+        }else {steam -= 1f * Time.deltaTime; speed += 1f * Time.deltaTime;}
 
-        if (steam <= 2f)
+        if (speed <= -5f)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
+
+        click = 0;
 
         roundedWaterLevel = Mathf.Round(waterLevel * 100f) / 100f;
         waterLevelValue.text = $"Water Level: " + roundedWaterLevel;
@@ -105,6 +112,9 @@ public class UiScript : MonoBehaviour
 
         roundedSteam = Mathf.Round(steam * 100f) / 100f;
         SteamValue.text = $"Steam: " + roundedSteam;
+
+        roundedSpeed = Mathf.Round(speed * 100f) / 100f;
+        speedValue.text = $"Steam: " + roundedSpeed;
 
         MiniGame.text = $"In Mini Game: " + miniGame;
     }
