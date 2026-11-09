@@ -18,6 +18,9 @@ public class UiScript : MonoBehaviour
     public float speed;
     float roundedSpeed;
     public TextMeshProUGUI speedValue;
+    public float tempture;
+    float roundedTempture;
+    public TextMeshProUGUI temptureValue;
 
 
     int click = 0;
@@ -25,6 +28,7 @@ public class UiScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        tempture = 100f;
         miniGame = 1;
         steam = 10;
         coal = 50;
