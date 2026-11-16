@@ -21,6 +21,11 @@ public class UiScript : MonoBehaviour
     public float tempture;
     float roundedTempture;
     public TextMeshProUGUI temptureValue;
+    public int rateOfBurn;
+    public TextMeshProUGUI rateOfBurnValue;
+    public int speedLimit;
+    public TextMeshProUGUI gearValue;
+    public int gear;
 
 
     int click = 0;
@@ -28,12 +33,15 @@ public class UiScript : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        tempture = 100f;
+        tempture = 120f;
         miniGame = 1;
         steam = 10;
         coal = 50;
         waterLevel = 50;
         speed = 1;
+        rateOfBurn = 1;
+        speedLimit = 200;
+        gear = 1;
     }
 
     void Update()
@@ -66,6 +74,14 @@ public class UiScript : MonoBehaviour
                 // add coal minigame
             }else if (miniGame == 3)
             {
+                rateOfBurn += 1;
+                if (rateOfBurn > 5)
+                {
+                    rateOfBurn = 1;
+                }
+                //rate of burn
+            }else if (miniGame == 4)
+            {
                 if(track1)
                 {
                     track1 = false;
@@ -74,7 +90,14 @@ public class UiScript : MonoBehaviour
                     track1 = true;
                 }
                 //correct track game
-            }else if (miniGame >= 3)
+            }else if (miniGame == 5)
+            {
+                gear += 1;
+                if (gear >= 7)
+                {
+                    gear = 1;
+                }
+            }else if (miniGame >= 6)
             {
                 miniGame = 1;
             }else 
@@ -83,28 +106,63 @@ public class UiScript : MonoBehaviour
             }
         }
         
-        if (waterLevel > 200f)
+        if (tempture > 100f && waterLevel > 1f && steam >= 199f)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
-        } if (coal > 200f)
+            waterLevel -= 4f * Time.deltaTime * 0.01f;
+            steam += 1f * Time.deltaTime;
+        } else if (tempture > 100f && waterLevel > 1f)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            
+            waterLevel -= 4f * Time.deltaTime;
+            steam += 1f * Time.deltaTime;
+        }
+        if (coal > 30f)
+        {
+            tempture += rateOfBurn*2f * Time.deltaTime;
+            coal -= rateOfBurn * Time.deltaTime;
+        } else {coal -= 1f * Time.deltaTime;}
+
+        // clamps
+        if (coal <= 0)
+        {
+            coal = 0;
+        }if (steam > 200f)
+        {
+            steam = 200f;
         }
 
-        if (steam > 10f)
+        if (steam > 60)
         {
-            steam = 10f;
-        }else if (waterLevel >= 20f && coal >= 20f)
-        {
-            waterLevel -= 4f * Time.deltaTime;
-            coal -= 2f * Time.deltaTime;
-            steam += 1f;
-        }else {steam -= 1f * Time.deltaTime; speed += 1f * Time.deltaTime;}
+            steam -= gear * Time.deltaTime;
+            speed += gear * Time.deltaTime;
+        }
 
         if (speed <= -5f)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
+
+        //parasidic loss 
+        steam -= 1f * Time.deltaTime * 0.1f;
+        tempture -= 1f * Time.deltaTime * 0.1f;
+        speed -= 1f * Time.deltaTime * 0.6f;
+
+        /*if (waterLevel > 200f)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        } if (coal > 200f)
+        {
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }*/
+
+        /*else if (waterLevel >= 20f && coal >= 20f)
+        {
+            waterLevel -= 4f * Time.deltaTime;
+            coal -= 2f * Time.deltaTime;
+            steam += 1f;
+        }else {steam -= 1f * Time.deltaTime; speed += 1f * Time.deltaTime;}
+        */
+        
 
         click = 0;
 
@@ -118,7 +176,14 @@ public class UiScript : MonoBehaviour
         SteamValue.text = $"Steam: " + roundedSteam;
 
         roundedSpeed = Mathf.Round(speed * 100f) / 100f;
-        speedValue.text = $"Steam: " + roundedSpeed;
+        speedValue.text = $"Speed: " + roundedSpeed;
+        
+        roundedTempture = Mathf.Round(tempture * 100f) / 100f;
+        temptureValue.text = $"Tempture: " + roundedTempture;
+
+        rateOfBurnValue.text = $"Rate of Burn: " + rateOfBurn;
+
+        gearValue.text = $"Gear: " + gear;
 
         MiniGame.text = $"In Mini Game: " + miniGame;
     }
