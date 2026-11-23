@@ -1,9 +1,13 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 
 public class UiScript : MonoBehaviour
 {
+    InputAction click;
+    
     public int miniGame = 0;
     public TextMeshProUGUI MiniGame;
     public float waterLevel;
@@ -28,11 +32,12 @@ public class UiScript : MonoBehaviour
     public int gear;
 
 
-    int click = 0;
+    //int click = 0;
     public bool track1;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        click = InputSystem.actions.FindAction("Click");
         tempture = 120f;
         miniGame = 1;
         steam = 10;
@@ -46,22 +51,22 @@ public class UiScript : MonoBehaviour
 
     void Update()
     {
-        if (Input.anyKeyDown)
+        /*if (Input.anyKeyDown)
         {
             click += 1;
-        }
+        }*/
     }
 
 
     void FixedUpdate()
     {
-        if (click >=2)
+        if (click.interactions.Equals("Multi Tap"))
         {
             miniGame +=1;
         }
 
         
-        if (Input.anyKeyDown)
+        if (click.interactions.Equals("Tap"))
         {
             if (miniGame == 1)
             {
@@ -170,7 +175,7 @@ public class UiScript : MonoBehaviour
         */
         
 
-        click = 0;
+        //click = 0;
 
         roundedWaterLevel = Mathf.Round(waterLevel * 100f) / 100f;
         waterLevelValue.text = $"Water Level: " + roundedWaterLevel;
