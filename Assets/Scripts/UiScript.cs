@@ -116,7 +116,11 @@ public class UiScript : MonoBehaviour
             waterLevel -= 4f * Time.deltaTime;
             steam += 1f * Time.deltaTime;
         }
-        if (coal > 30f)
+        if (coal > 30f && tempture > 110f)
+        {
+            tempture += rateOfBurn*0.01f * Time.deltaTime;
+            coal -= rateOfBurn * Time.deltaTime;
+        } else if (coal > 30f)
         {
             tempture += rateOfBurn*2f * Time.deltaTime;
             coal -= rateOfBurn * Time.deltaTime;
@@ -129,11 +133,13 @@ public class UiScript : MonoBehaviour
         }if (steam > 200f)
         {
             steam = 200f;
+        }if (waterLevel > 200f)
+        {
+            waterLevel = 200f;
         }
 
         if (steam > 60)
         {
-            steam -= gear * Time.deltaTime;
             speed += gear * Time.deltaTime;
         }
 
