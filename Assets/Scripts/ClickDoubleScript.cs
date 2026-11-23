@@ -5,6 +5,7 @@ using System.Collections;
 
 public class ClickDoubleScript : MonoBehaviour
 {
+    /*
     //Taken from https://gamedev.stackexchange.com/questions/116455/how-to-properly-differentiate-single-clicks-and-double-click-in-unity3d-using-c
     public float timeLimit = 0.25f;
 
@@ -60,5 +61,5 @@ public class ClickDoubleScript : MonoBehaviour
                 clickCount = 0;
             }
         }
-    }
+    }*/
 }

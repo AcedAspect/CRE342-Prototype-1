@@ -5,7 +5,7 @@ using System.Collections;
 
 public class Player_Movment_script : MonoBehaviour
 {
-    UnityEvent onSingleClick = new UnityEvent();
+    /*UnityEvent onSingleClick = new UnityEvent();
     UnityEvent onDoubleClick = new UnityEvent();
     int jobNumber;
     
@@ -25,5 +25,5 @@ public class Player_Movment_script : MonoBehaviour
     void DoubleClick()
     {
         Debug.Log("Double click");
-    }
+    }*/
 }

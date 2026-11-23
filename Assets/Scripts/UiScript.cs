@@ -55,6 +55,8 @@ public class UiScript : MonoBehaviour
         {
             click += 1;
         }*/
+
+
     }
 
 
@@ -141,6 +143,9 @@ public class UiScript : MonoBehaviour
         }if (waterLevel > 200f)
         {
             waterLevel = 200f;
+        }if (speed < 0f)
+        {
+            speed = 0;
         }
 
         if (steam > 60)
