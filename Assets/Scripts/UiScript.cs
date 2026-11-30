@@ -35,7 +35,9 @@ public class UiScript : MonoBehaviour
     public TextMeshProUGUI gearValue;
     public int gear;
 
-    public Image waterWheel;
+    public RectTransform waterWheel;
+    float waterValveRotation = 0;
+    int lossScore = 0;
 
 
     //int click = 0;
@@ -59,6 +61,11 @@ public class UiScript : MonoBehaviour
 
     void Update()
     {
+        waterValveRotation = waterWheel.transform.rotation.z;
+        if (waterValveRotation != fillSpeed * 45)
+        {   
+            waterWheel.transform.localEulerAngles =new Vector3(0,180,Mathf.LerpAngle(waterWheel.transform.localEulerAngles.z,fillSpeed * 45, 0.5f * Time.deltaTime));
+        }
         /*if (Input.anyKeyDown)
         {
             click += 1;
@@ -185,7 +192,18 @@ public class UiScript : MonoBehaviour
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
-        
+        //Game loss
+        if (speed <= 0)
+        {
+            lossScore += 1;
+        }
+        if (lossScore >= 360)
+        {//loose game if stationary for a setamount of time
+            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+        }else if (lossScore > 0 && speed > 1)
+        {
+            lossScore = 0;
+        }
         
 
         /*if (waterLevel > 200f)

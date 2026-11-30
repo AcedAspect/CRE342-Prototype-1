@@ -1841,7 +1841,7 @@ MonoBehaviour:
   speedLimit: 0
   gearValue: {fileID: 1872600103}
   gear: 0
-  waterWheel: {fileID: 0}
+  waterWheel: {fileID: 161632529}
   track1: 0
 --- !u!1 &1417078114
 GameObject:
