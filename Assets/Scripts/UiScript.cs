@@ -38,6 +38,7 @@ public class UiScript : MonoBehaviour
     void Start()
     {
         click = InputSystem.actions.FindAction("Click");
+        
         tempture = 120f;
         miniGame = 1;
         steam = 10;
@@ -62,14 +63,17 @@ public class UiScript : MonoBehaviour
 
     void FixedUpdate()
     {
-        if (click.interactions.Equals("Multi Tap"))
-        {
+        
+
+    
+        if (click.interactions.Equals("MultiTap"))
+        {Debug.Log("Multi Click");
             miniGame +=1;
         }
 
         
         if (click.interactions.Equals("Tap"))
-        {
+        {Debug.Log("Single Click");
             if (miniGame == 1)
             {
                 waterLevel += 5f ;
