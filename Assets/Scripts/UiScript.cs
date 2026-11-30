@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 using Unity.VisualScripting;
+using UnityEngine.UI;
 
 public class UiScript : MonoBehaviour
 {
@@ -34,6 +35,8 @@ public class UiScript : MonoBehaviour
     public TextMeshProUGUI gearValue;
     public int gear;
 
+    public Image waterWheel;
+
 
     //int click = 0;
     public bool track1;
@@ -47,7 +50,7 @@ public class UiScript : MonoBehaviour
         steam = 10;
         coal = 50;
         waterLevel = 50;
-        fillSpeed = 1;
+        fillSpeed = 0;
         speed = 1;
         rateOfBurn = 1;
         speedLimit = 200;
@@ -81,6 +84,10 @@ public class UiScript : MonoBehaviour
             if (miniGame == 1)
             {
                 fillSpeed += 1;
+                if (fillSpeed >= 6)
+                {
+                    fillSpeed = 0;
+                }
                 // minigame one watervalve
             }else if (miniGame == 2 )
             {

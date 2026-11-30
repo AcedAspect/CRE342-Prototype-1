@@ -144,17 +144,17 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 161632528}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 0.1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 1140623022}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -399, y: -32}
-  m_SizeDelta: {x: 500, y: 500}
+  m_AnchoredPosition: {x: -414, y: -148}
+  m_SizeDelta: {x: 200, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &161632530
 MonoBehaviour:
@@ -176,7 +176,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Texture: {fileID: 2800000, guid: c6d9ebe234daefc4991c1ec1abc5eba7, type: 3}
+  m_Texture: {fileID: 2800000, guid: 7274ce1cd7bad3244b43ccf69dffbb8d, type: 3}
   m_UVRect:
     serializedVersion: 2
     x: 0
@@ -1841,6 +1841,7 @@ MonoBehaviour:
   speedLimit: 0
   gearValue: {fileID: 1872600103}
   gear: 0
+  waterWheel: {fileID: 0}
   track1: 0
 --- !u!1 &1417078114
 GameObject:
