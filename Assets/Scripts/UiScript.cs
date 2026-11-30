@@ -63,8 +63,6 @@ public class UiScript : MonoBehaviour
 
     void FixedUpdate()
     {
-        
-
     
         if (click.interactions.Equals("MultiTap"))
         {Debug.Log("Multi Click");
