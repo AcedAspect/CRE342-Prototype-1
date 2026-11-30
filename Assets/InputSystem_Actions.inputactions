@@ -12,7 +12,7 @@
                     "id": "a3a3b1b1-f96a-4242-b363-a13140151394",
                     "expectedControlType": "",
                     "processors": "",
-                    "interactions": "MultiTap,Tap",
+                    "interactions": "MultiTap,Tap,Press,Hold",
                     "initialStateCheck": false
                 }
             ],

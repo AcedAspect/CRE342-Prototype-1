@@ -3,6 +3,7 @@ using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
+using Unity.VisualScripting;
 
 public class UiScript : MonoBehaviour
 {
@@ -12,6 +13,8 @@ public class UiScript : MonoBehaviour
     public TextMeshProUGUI MiniGame;
     public float waterLevel;
     float roundedWaterLevel;
+    public int fillSpeed;
+    public TextMeshProUGUI fillSpeedValue;
     public TextMeshProUGUI waterLevelValue;
     public float coal;
     float roundedCoal;
@@ -38,12 +41,13 @@ public class UiScript : MonoBehaviour
     void Start()
     {
         click = InputSystem.actions.FindAction("Click");
-        
+        click.performed += OnClick;
         tempture = 120f;
         miniGame = 1;
         steam = 10;
         coal = 50;
         waterLevel = 50;
+        fillSpeed = 1;
         speed = 1;
         rateOfBurn = 1;
         speedLimit = 200;
@@ -60,21 +64,23 @@ public class UiScript : MonoBehaviour
 
     }
 
-
-    void FixedUpdate()
+    void OnClick(InputAction.CallbackContext cc)
     {
-    
-        if (click.interactions.Equals("MultiTap"))
+        if (cc.interaction is MultiTapInteraction)
         {Debug.Log("Multi Click");
             miniGame +=1;
+            if (miniGame >= 6)
+            {
+                miniGame = 1;
+            }
         }
 
         
-        if (click.interactions.Equals("Tap"))
+        if (cc.interaction is TapInteraction || cc.interaction is HoldInteraction || cc.interaction is PressInteraction)
         {Debug.Log("Single Click");
             if (miniGame == 1)
             {
-                waterLevel += 5f ;
+                fillSpeed += 1;
                 // minigame one watervalve
             }else if (miniGame == 2 )
             {
@@ -84,12 +90,19 @@ public class UiScript : MonoBehaviour
             }else if (miniGame == 3)
             {
                 rateOfBurn += 1;
-                if (rateOfBurn > 5)
+                if (rateOfBurn >= 6)
                 {
                     rateOfBurn = 1;
                 }
                 //rate of burn
             }else if (miniGame == 4)
+            {
+                gear += 1;
+                if (gear >= 7)
+                {
+                    gear = 1;
+                }
+            }else if (miniGame == 5)
             {
                 if(track1)
                 {
@@ -99,22 +112,21 @@ public class UiScript : MonoBehaviour
                     track1 = true;
                 }
                 //correct track game
-            }else if (miniGame == 5)
-            {
-                gear += 1;
-                if (gear >= 7)
-                {
-                    gear = 1;
-                }
-            }else if (miniGame >= 6)
-            {
-                miniGame = 1;
             }else 
             {
 
             }
         }
-        
+    }
+
+    void FixedUpdate()
+    {
+        //parasidic loss 
+        steam -= 1f * Time.deltaTime * 0.1f;
+        tempture -= 1f * Time.deltaTime * 0.1f;
+        speed -= 1f * Time.deltaTime * 0.01f;
+
+
         if (tempture > 100f && waterLevel > 1f && steam >= 199f)
         {
             waterLevel -= 4f * Time.deltaTime * 0.01f;
@@ -135,6 +147,9 @@ public class UiScript : MonoBehaviour
             coal -= rateOfBurn * Time.deltaTime;
         } else {coal -= 1f * Time.deltaTime;}
 
+        waterLevel += fillSpeed * Time.deltaTime;
+        
+
         // clamps
         if (coal <= 0)
         {
@@ -142,12 +157,15 @@ public class UiScript : MonoBehaviour
         }if (steam > 200f)
         {
             steam = 200f;
+            //game end
         }if (waterLevel > 200f)
         {
             waterLevel = 200f;
+            //game end 
         }if (speed < 0f)
         {
             speed = 0;
+            // if for greator than 10 seconds
         }
 
         if (steam > 60)
@@ -160,10 +178,8 @@ public class UiScript : MonoBehaviour
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
         }
 
-        //parasidic loss 
-        steam -= 1f * Time.deltaTime * 0.1f;
-        tempture -= 1f * Time.deltaTime * 0.1f;
-        speed -= 1f * Time.deltaTime * 0.6f;
+        
+        
 
         /*if (waterLevel > 200f)
         {
@@ -186,6 +202,7 @@ public class UiScript : MonoBehaviour
 
         roundedWaterLevel = Mathf.Round(waterLevel * 100f) / 100f;
         waterLevelValue.text = $"Water Level: " + roundedWaterLevel;
+        fillSpeedValue.text = $"Fill Speed " + fillSpeed;
 
         roundedCoal = Mathf.Round(coal * 100f) / 100f;
         coalValue.text = $"Coal: " + roundedCoal;
