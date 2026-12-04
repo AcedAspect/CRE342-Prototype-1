@@ -112,7 +112,7 @@ public class UiScript : MonoBehaviour
             }else if (miniGame == 4)
             {
                 gear += 1;
-                if (gear >= 7)
+                if (gear >= 4)
                 {
                     gear = 1;
                 }
