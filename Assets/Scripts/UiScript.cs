@@ -35,13 +35,17 @@ public class UiScript : MonoBehaviour
     public TextMeshProUGUI gearValue;
     public int gear;
     public Transform TrackSwitchRotate;
+    public GameObject TrackSwitchImage;
     public RectTransform waterWheel;
     float waterValveRotation = 0;
     int lossScore = 0;
+    int Randomint = 0;
+    int count = 0;
+    public bool desiredTrack = true;
 
 
     //int click = 0;
-    public bool track1;
+    public bool track1 = true;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -114,9 +118,11 @@ public class UiScript : MonoBehaviour
                 if(track1)
                 {
                     track1 = false;
+                    TrackSwitchRotate.Rotate(0,0,-50);
                 }else
                 {
                     track1 = true;
+                    TrackSwitchRotate.Rotate(0,0,50);
                 }
                 //correct track game
             }else 
@@ -197,7 +203,20 @@ public class UiScript : MonoBehaviour
         {
             lossScore = 0;
         }
-        
+
+        count += 1;
+        if (count >= 30)
+        {
+            TrackSwitch();
+            count = 0;
+        }
+        if (desiredTrack = track1)
+        {
+            TrackSwitchImage.SetActive(false);
+        } else 
+        {
+            TrackSwitchImage.SetActive(true);
+        }
 
         /*if (waterLevel > 200f)
         {
@@ -237,5 +256,21 @@ public class UiScript : MonoBehaviour
         rateOfBurnValue.text = $"Rate of Burn: " + rateOfBurn;
 
         MiniGame.text = $"In Mini Game: " + miniGame;
+    }
+
+    void TrackSwitch()
+    {
+        Randomint = Random.Range(1,40);
+        if (Randomint == 4)
+        {
+            if (track1)
+            {
+                desiredTrack = false;
+            } else if (!track1)
+            {
+                desiredTrack = true;
+            }
+        }
+
     }
 }
