@@ -42,6 +42,8 @@ public class UiScript : MonoBehaviour
     int Randomint = 0;
     int count = 0;
     public bool desiredTrack = true;
+    bool trackCalled = false;
+    public TextMeshProUGUI trackSwitchTime;
 
 
     //int click = 0;
@@ -83,7 +85,7 @@ public class UiScript : MonoBehaviour
         if (cc.interaction is MultiTapInteraction)
         {Debug.Log("Multi Click");
             miniGame +=1;
-            if (miniGame >= 6)
+            if (miniGame >= 5)
             {
                 miniGame = 1;
             }
@@ -205,12 +207,22 @@ public class UiScript : MonoBehaviour
         }
 
         count += 1;
-        if (count >= 30)
+        if (count >= 300)
         {
-            TrackSwitch();
+            if (trackCalled)
+            {
+                if (track1 == desiredTrack)
+                {
+                    trackCalled = false;
+                } else {SceneManager.LoadScene(SceneManager.GetActiveScene().name);}
+            } else
+            {
+                TrackSwitch();
+            }
+            
             count = 0;
         }
-        if (desiredTrack = track1)
+        if (desiredTrack == track1)
         {
             TrackSwitchImage.SetActive(false);
         } else 
@@ -218,6 +230,13 @@ public class UiScript : MonoBehaviour
             TrackSwitchImage.SetActive(true);
         }
 
+        if (trackCalled == true)
+        {
+            trackSwitchTime.text = $"Track Switch: " + -(count-300);
+        } else
+        {
+            trackSwitchTime.text = $"Track Switch: ";
+        }
         /*if (waterLevel > 200f)
         {
             SceneManager.LoadScene(SceneManager.GetActiveScene().name);
@@ -270,6 +289,7 @@ public class UiScript : MonoBehaviour
             {
                 desiredTrack = true;
             }
+            trackCalled = true;
         }
 
     }
