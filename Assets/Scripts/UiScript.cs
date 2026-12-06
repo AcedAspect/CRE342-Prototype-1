@@ -56,7 +56,7 @@ public class UiScript : MonoBehaviour
         speed = 1;
         rateOfBurn = 1;
         speedLimit = 200;
-        gear = 1;
+        gear = 2;
     }
 
     void Update()
@@ -91,7 +91,7 @@ public class UiScript : MonoBehaviour
             if (miniGame == 1)
             {
                 fillSpeed += 1;
-                if (fillSpeed >= 6)
+                if (fillSpeed >= 5)
                 {
                     fillSpeed = 0;
                 }
@@ -110,13 +110,6 @@ public class UiScript : MonoBehaviour
                 }
                 //rate of burn
             }else if (miniGame == 4)
-            {
-                gear += 1;
-                if (gear >= 4)
-                {
-                    gear = 1;
-                }
-            }else if (miniGame == 5)
             {
                 if(track1)
                 {
@@ -242,8 +235,6 @@ public class UiScript : MonoBehaviour
         temptureValue.text = $"Tempture: " + roundedTempture;
 
         rateOfBurnValue.text = $"Rate of Burn: " + rateOfBurn;
-
-        gearValue.text = $"Gear: " + gear;
 
         MiniGame.text = $"In Mini Game: " + miniGame;
     }
