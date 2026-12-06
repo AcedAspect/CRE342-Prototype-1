@@ -44,6 +44,7 @@ public class UiScript : MonoBehaviour
     public bool desiredTrack = true;
     bool trackCalled = false;
     public TextMeshProUGUI trackSwitchTime;
+    public Animator an;
 
 
     //int click = 0;
@@ -115,6 +116,30 @@ public class UiScript : MonoBehaviour
                     rateOfBurn = 1;
                 }
                 //rate of burn
+                if (rateOfBurn >= 2)
+                {
+                    an.SetBool(1,true);
+                    an.SetBool(5,false);
+                }
+                if (rateOfBurn >= 3)
+                {
+                    an.SetBool(2,true);
+                }
+                if (rateOfBurn >= 4)
+                {
+                    an.SetBool(3,true);
+                }
+                if (rateOfBurn >= 5)
+                {
+                    an.SetBool(4,true);
+                }if (rateOfBurn == 1)
+                {
+                    an.SetBool(1,false);
+                    an.SetBool(2,false);
+                    an.SetBool(3,false);
+                    an.SetBool(4,false);
+                    an.SetBool(5,true);
+                }
             }else if (miniGame == 4)
             {
                 if(track1)
