@@ -118,27 +118,27 @@ public class UiScript : MonoBehaviour
                 //rate of burn
                 if (rateOfBurn >= 2)
                 {
-                    an.SetBool(1,true);
-                    an.SetBool(5,false);
+                    an.SetBool("1",true);
+                    an.SetBool("5",false);
                 }
                 if (rateOfBurn >= 3)
                 {
-                    an.SetBool(2,true);
+                    an.SetBool("2",true);
                 }
                 if (rateOfBurn >= 4)
                 {
-                    an.SetBool(3,true);
+                    an.SetBool("3",true);
                 }
                 if (rateOfBurn >= 5)
                 {
-                    an.SetBool(4,true);
+                    an.SetBool("4",true);
                 }if (rateOfBurn == 1)
                 {
-                    an.SetBool(1,false);
-                    an.SetBool(2,false);
-                    an.SetBool(3,false);
-                    an.SetBool(4,false);
-                    an.SetBool(5,true);
+                    an.SetBool("1",false);
+                    an.SetBool("2",false);
+                    an.SetBool("3",false);
+                    an.SetBool("4",false);
+                    an.SetBool("5",true);
                 }
             }else if (miniGame == 4)
             {
@@ -164,8 +164,8 @@ public class UiScript : MonoBehaviour
         //parasidic loss 
         steam -= 1f * Time.deltaTime * 0.1f;
         tempture -= 1f * Time.deltaTime * 0.1f;
-        speed -= 1f * Time.deltaTime * 0.01f;
-
+        /*speed -= 1f * Time.deltaTime * 0.01f;
+        */
 
         if (tempture > 100f && waterLevel > 1f && steam >= 199f)
         {
@@ -210,7 +210,7 @@ public class UiScript : MonoBehaviour
 
         if (steam > 60)
         {
-            speed += gear * Time.deltaTime;
+            speed += gear - Time.deltaTime;
         }
 
         if (speed <= -5f)
@@ -305,7 +305,7 @@ public class UiScript : MonoBehaviour
     void TrackSwitch()
     {
         Randomint = Random.Range(1,40);
-        if (Randomint == 4)
+        if (Randomint <= 3)
         {
             if (track1)
             {
@@ -315,6 +315,13 @@ public class UiScript : MonoBehaviour
                 desiredTrack = true;
             }
             trackCalled = true;
+        }
+        if (Randomint >= 39)
+        {
+            if (fillSpeed >= 3) {fillSpeed -= 2;}
+        } else if (Randomint >= 37) 
+        {
+            rateOfBurn += 1;
         }
 
     }
