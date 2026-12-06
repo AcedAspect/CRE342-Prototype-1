@@ -34,7 +34,7 @@ public class UiScript : MonoBehaviour
     public int speedLimit;
     public TextMeshProUGUI gearValue;
     public int gear;
-
+    public Transform TrackSwitchRotate;
     public RectTransform waterWheel;
     float waterValveRotation = 0;
     int lossScore = 0;
