@@ -45,6 +45,10 @@ public class UiScript : MonoBehaviour
     bool trackCalled = false;
     public TextMeshProUGUI trackSwitchTime;
     public Animator an;
+    public GameObject arrow1;
+    public GameObject arrow2;
+    public GameObject arrow3;
+    public GameObject arrow4;
 
 
     //int click = 0;
@@ -90,6 +94,32 @@ public class UiScript : MonoBehaviour
             {
                 miniGame = 1;
             }
+
+            if (miniGame == 1)
+            {
+                arrow1.SetActive(true);
+                arrow2.SetActive(false);
+                arrow3.SetActive(false);
+                arrow4.SetActive(false);
+            }else if (miniGame == 2 )
+            {
+                arrow1.SetActive(false);
+                arrow2.SetActive(true);
+                arrow3.SetActive(false);
+                arrow4.SetActive(false);
+            }else if (miniGame == 3)
+            {
+                arrow1.SetActive(false);
+                arrow2.SetActive(false);
+                arrow3.SetActive(true);
+                arrow4.SetActive(false);
+            }else if (miniGame == 4)
+            {
+                arrow1.SetActive(false);
+                arrow2.SetActive(false);
+                arrow3.SetActive(false);
+                arrow4.SetActive(true);
+            }else {}
         }
 
         
@@ -118,27 +148,27 @@ public class UiScript : MonoBehaviour
                 //rate of burn
                 if (rateOfBurn >= 2)
                 {
-                    an.SetBool("1",true);
-                    an.SetBool("5",false);
+                    an?.SetBool("1",true);
+                    an?.SetBool("5",false);
                 }
                 if (rateOfBurn >= 3)
                 {
-                    an.SetBool("2",true);
+                    an?.SetBool("2",true);
                 }
                 if (rateOfBurn >= 4)
                 {
-                    an.SetBool("3",true);
+                    an?.SetBool("3",true);
                 }
                 if (rateOfBurn >= 5)
                 {
-                    an.SetBool("4",true);
+                    an?.SetBool("4",true);
                 }if (rateOfBurn == 1)
                 {
-                    an.SetBool("1",false);
-                    an.SetBool("2",false);
-                    an.SetBool("3",false);
-                    an.SetBool("4",false);
-                    an.SetBool("5",true);
+                    an?.SetBool("1",false);
+                    an?.SetBool("2",false);
+                    an?.SetBool("3",false);
+                    an?.SetBool("4",false);
+                    an?.SetBool("5",true);
                 }
             }else if (miniGame == 4)
             {
@@ -164,10 +194,10 @@ public class UiScript : MonoBehaviour
         //parasidic loss 
         steam -= 1f * Time.deltaTime * 0.1f;
         tempture -= 1f * Time.deltaTime * 0.1f;
-        /*speed -= 1f * Time.deltaTime * 0.01f;
-        */
+        speed -= 1f * Time.deltaTime * 0.01f;
+        
 
-        if (tempture > 100f && waterLevel > 1f && steam >= 199f)
+        if (tempture > 100f && waterLevel > 1f && steam <= 199f)
         {
             waterLevel -= 4f * Time.deltaTime * 0.01f;
             steam += 1f * Time.deltaTime;
@@ -185,9 +215,9 @@ public class UiScript : MonoBehaviour
         {
             tempture += rateOfBurn*2f * Time.deltaTime;
             coal -= rateOfBurn * Time.deltaTime;
-        } else {coal -= 1f * Time.deltaTime;}
+        } else {coal -= 1f * Time.deltaTime; tempture -= 2f * Time.deltaTime;}
 
-        waterLevel += fillSpeed * Time.deltaTime;
+        waterLevel += fillSpeed * Time.deltaTime * 2;
         
 
         // clamps
@@ -210,12 +240,12 @@ public class UiScript : MonoBehaviour
 
         if (steam > 60)
         {
-            speed += gear - Time.deltaTime;
+            speed += gear - Time.deltaTime *rateOfBurn;
         }
 
         if (speed <= -5f)
         {
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene("MainMenuScene");
         }
 
         //Game loss
@@ -225,7 +255,7 @@ public class UiScript : MonoBehaviour
         }
         if (lossScore >= 360)
         {//loose game if stationary for a setamount of time
-            SceneManager.LoadScene(SceneManager.GetActiveScene().name);
+            SceneManager.LoadScene("MainMenuScene");
         }else if (lossScore > 0 && speed > 1)
         {
             lossScore = 0;
@@ -239,7 +269,7 @@ public class UiScript : MonoBehaviour
                 if (track1 == desiredTrack)
                 {
                     trackCalled = false;
-                } else {SceneManager.LoadScene(SceneManager.GetActiveScene().name);}
+                } else {SceneManager.LoadScene("MainMenuScene");}
             } else
             {
                 TrackSwitch();
@@ -257,10 +287,10 @@ public class UiScript : MonoBehaviour
 
         if (trackCalled == true)
         {
-            trackSwitchTime.text = $"Track Switch: " + -(count-300);
+            trackSwitchTime.text = $"Track Switch Time: " + -(count-300);
         } else
         {
-            trackSwitchTime.text = $"Track Switch: ";
+            trackSwitchTime.text = $"Track Switch Time: ";
         }
         /*if (waterLevel > 200f)
         {
