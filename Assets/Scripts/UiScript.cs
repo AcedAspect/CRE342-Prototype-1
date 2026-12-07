@@ -376,7 +376,7 @@ public class UiScript : MonoBehaviour
     void TrackSwitch()
     {
         Randomint = Random.Range(1,40);
-        if (Randomint <= 3)
+        if (Randomint <= 5)
         {
             if (track1)
             {
