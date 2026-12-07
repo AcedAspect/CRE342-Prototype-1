@@ -49,7 +49,10 @@ public class UiScript : MonoBehaviour
     public GameObject arrow2;
     public GameObject arrow3;
     public GameObject arrow4;
-
+    float maxDistance;
+    int stationary;
+    bool StartDelay;
+    int Delay;
 
     //int click = 0;
     public bool track1 = true;
@@ -58,9 +61,9 @@ public class UiScript : MonoBehaviour
     {
         click = InputSystem.actions.FindAction("Click");
         click.performed += OnClick;
-        tempture = 120f;
+        tempture = 100f;
         miniGame = 1;
-        steam = 10;
+        steam = 20;
         coal = 50;
         waterLevel = 50;
         fillSpeed = 0;
@@ -68,6 +71,9 @@ public class UiScript : MonoBehaviour
         rateOfBurn = 1;
         speedLimit = 200;
         gear = 2;
+        maxDistance = 0;
+        stationary = 0;
+        StartDelay = false;
     }
 
     void Update()
@@ -206,7 +212,11 @@ public class UiScript : MonoBehaviour
             
             waterLevel -= 4f * Time.deltaTime;
             steam += 1f * Time.deltaTime;
+        } else if (tempture <= 99f)
+        {
+            steam -= 0.5f * Time.deltaTime;
         }
+
         if (coal > 30f && tempture > 110f)
         {
             tempture += rateOfBurn*0.01f * Time.deltaTime;
@@ -215,7 +225,11 @@ public class UiScript : MonoBehaviour
         {
             tempture += rateOfBurn*2f * Time.deltaTime;
             coal -= rateOfBurn * Time.deltaTime;
-        } else {coal -= 1f * Time.deltaTime; tempture -= 2f * Time.deltaTime;}
+        } else {
+        coal -= 1f * Time.deltaTime;
+        tempture -= 1f * Time.deltaTime;
+        //speed -= 0.5f * Time.deltaTime;
+        }
 
         waterLevel += fillSpeed * Time.deltaTime * 2;
         
@@ -240,7 +254,11 @@ public class UiScript : MonoBehaviour
 
         if (steam > 60)
         {
-            speed += gear - Time.deltaTime *rateOfBurn;
+            speed += gear - Time.deltaTime * gear;
+            steam -= 1f * Time.deltaTime;
+        } else if (steam > 30)
+        {
+            speed += 1f - Time.deltaTime;
         }
 
         if (speed <= -5f)
@@ -310,6 +328,29 @@ public class UiScript : MonoBehaviour
         
 
         //click = 0;
+        if (StartDelay)
+        {
+            if (maxDistance < speed)
+            {
+                maxDistance = speed;
+                stationary = 0;
+            } else if (maxDistance > speed)
+            {
+                stationary += 1;
+                if (stationary >= 300)
+                {
+                    SceneManager.LoadScene("MainMenuScene");
+                }
+            }
+        } else if (!StartDelay)
+        {
+            Delay +=1;
+            if (Delay >= 600)
+            {
+                StartDelay = true;
+            }
+        }
+        
 
         roundedWaterLevel = Mathf.Round(waterLevel * 100f) / 100f;
         waterLevelValue.text = $"Water Level: " + roundedWaterLevel;
@@ -322,7 +363,7 @@ public class UiScript : MonoBehaviour
         SteamValue.text = $"Steam: " + roundedSteam;
 
         roundedSpeed = Mathf.Round(speed * 100f) / 100f;
-        speedValue.text = $"Speed: " + roundedSpeed;
+        speedValue.text = $"Distance: " + roundedSpeed;
         
         roundedTempture = Mathf.Round(tempture * 100f) / 100f;
         temptureValue.text = $"Tempture: " + roundedTempture;
@@ -346,12 +387,16 @@ public class UiScript : MonoBehaviour
             }
             trackCalled = true;
         }
-        if (Randomint >= 39)
+        if (Randomint >= 37)
         {
             if (fillSpeed >= 3) {fillSpeed -= 2;}
-        } else if (Randomint >= 37) 
+        } else if (Randomint >= 34) 
         {
             rateOfBurn += 1;
+            if (rateOfBurn >= 6)
+            {
+                rateOfBurn = 1;
+            }
         }
 
     }
