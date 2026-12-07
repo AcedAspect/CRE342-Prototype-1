@@ -345,7 +345,7 @@ public class UiScript : MonoBehaviour
         } else if (!StartDelay)
         {
             Delay +=1;
-            if (Delay >= 600)
+            if (Delay >= 300)
             {
                 StartDelay = true;
             }
@@ -387,10 +387,10 @@ public class UiScript : MonoBehaviour
             }
             trackCalled = true;
         }
-        if (Randomint >= 37)
+        if (Randomint >= 35)
         {
             if (fillSpeed >= 3) {fillSpeed -= 2;}
-        } else if (Randomint >= 34) 
+        } else if (Randomint >= 30) 
         {
             rateOfBurn += 1;
             if (rateOfBurn >= 6)
