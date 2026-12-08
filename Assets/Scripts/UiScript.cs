@@ -371,6 +371,11 @@ public class UiScript : MonoBehaviour
         rateOfBurnValue.text = $"Rate of Burn: " + rateOfBurn;
 
         MiniGame.text = $"In Mini Game: " + miniGame;
+
+        if (speed >= 50000f)
+        {
+            SceneManager.LoadScene("VictoryScene");
+        }
     }
 
     void TrackSwitch()
